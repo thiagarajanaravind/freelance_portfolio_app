@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'about_screen.dart';
 import 'links_screen.dart';
 import 'work_screen.dart';
@@ -60,15 +59,10 @@ class HomeScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Profile icon circle
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 58,
-                    backgroundColor: Color(0xFF81C9F7),
-
-                    child: Icon(
-                      Icons.person_outline,
-                      size: 80,
-                      color: Colors.black,
-                    ),
+                    backgroundColor: const Color(0xFF81C9F7),
+                    backgroundImage: const AssetImage('lib/images/person.png'),
                   ),
 
                   const SizedBox(height: 35),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class LinksScreen extends StatelessWidget {
   const LinksScreen({super.key});
@@ -15,8 +16,34 @@ class LinksScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.white,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+      child: LinksScreenBody(),
+    );
+  }
+}
+
+class LinksScreenBody extends StatelessWidget {
+  const LinksScreenBody({super.key});
+
+  // Shows a small message when a link is clicked
+  void showLinkMessage(BuildContext context, String platform) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Opening $platform...'),
+        duration: const Duration(seconds: 1),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F2F2),
+      backgroundColor: Colors.white,
 
       body: SafeArea(
         child: Column(
@@ -58,37 +85,47 @@ class LinksScreen extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 90),
+            Expanded(
+              child: Container(
+                color: const Color(0xFFF2F2F2),
 
-            // Link buttons
-            LinkButton(
-              imagePath: 'lib/images/twitter.png',
-              title: 'Twitter',
-              onTap: () => showLinkMessage(context, 'Twitter'),
-            ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 90),
 
-            LinkButton(
-              imagePath: 'lib/images/instagram.png',
-              title: 'Instagram',
-              onTap: () => showLinkMessage(context, 'Instagram'),
-            ),
+                    // Link buttons
+                    LinkButton(
+                      imagePath: 'lib/images/twitter.png',
+                      title: 'Twitter',
+                      onTap: () => showLinkMessage(context, 'Twitter'),
+                    ),
 
-            LinkButton(
-              imagePath: 'lib/images/facebook.png',
-              title: 'Facebook',
-              onTap: () => showLinkMessage(context, 'Facebook'),
-            ),
+                    LinkButton(
+                      imagePath: 'lib/images/instagram.png',
+                      title: 'Instagram',
+                      onTap: () => showLinkMessage(context, 'Instagram'),
+                    ),
 
-            LinkButton(
-              imagePath: 'lib/images/github.png',
-              title: 'GitHub',
-              onTap: () => showLinkMessage(context, 'GitHub'),
-            ),
+                    LinkButton(
+                      imagePath: 'lib/images/facebook.png',
+                      title: 'Facebook',
+                      onTap: () => showLinkMessage(context, 'Facebook'),
+                    ),
 
-            LinkButton(
-              imagePath: 'lib/images/discord.png',
-              title: 'Discord',
-              onTap: () => showLinkMessage(context, 'Discord'),
+                    LinkButton(
+                      imagePath: 'lib/images/github.png',
+                      title: 'GitHub',
+                      onTap: () => showLinkMessage(context, 'GitHub'),
+                    ),
+
+                    LinkButton(
+                      imagePath: 'lib/images/discord.png',
+                      title: 'Discord',
+                      onTap: () => showLinkMessage(context, 'Discord'),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

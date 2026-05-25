@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class WorkScreen extends StatelessWidget {
@@ -14,8 +15,32 @@ class WorkScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.white,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+      child: WorkScreenBody(),
+    );
+  }
+}
+
+class WorkScreenBody extends StatelessWidget {
+  const WorkScreenBody({super.key});
+
+  List<String> getStringList(dynamic value) {
+    if (value == null) {
+      return [];
+    }
+
+    return List<String>.from(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF2F2F2),
+      backgroundColor: Colors.white,
 
       body: SafeArea(
         child: Column(
@@ -58,63 +83,67 @@ class WorkScreen extends StatelessWidget {
             ),
 
             Expanded(
-              child: StreamBuilder<QuerySnapshot>(
-                stream: FirebaseFirestore.instance
-                    .collection('projects')
-                    .snapshots(),
+              child: Container(
+                color: const Color(0xFFF2F2F2),
 
-                builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return const Center(
-                      child: Text('Something went wrong'),
-                    );
-                  }
+                child: StreamBuilder<QuerySnapshot>(
+                  stream: FirebaseFirestore.instance
+                      .collection('projects')
+                      .snapshots(),
 
-                  if (!snapshot.hasData) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
-                  }
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) {
+                      return const Center(
+                        child: Text('Something went wrong'),
+                      );
+                    }
 
-                  final docs = snapshot.data!.docs;
+                    if (!snapshot.hasData) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
 
-                  return SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
+                    final docs = snapshot.data!.docs;
 
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 20),
+                    return SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
 
-                          const Text(
-                            'Noteworthy projects I have built:',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.black87,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 20),
+
+                            const Text(
+                              'Noteworthy projects I have built:',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.black87,
+                              ),
                             ),
-                          ),
 
-                          const SizedBox(height: 30),
+                            const SizedBox(height: 30),
 
-                          ...docs.map((doc) {
-                            final data =
-                            doc.data() as Map<String, dynamic>;
+                            ...docs.map((doc) {
+                              final data =
+                              doc.data() as Map<String, dynamic>;
 
-                            return ProjectCard(
-                              title: data['title'] ?? '',
-                              description: data['description'] ?? '',
-                              imagePath: data['imagePath'] ?? '',
-                              tools: getStringList(data['tools']),
-                            );
-                          }).toList(),
+                              return ProjectCard(
+                                title: data['title'] ?? '',
+                                description: data['description'] ?? '',
+                                imagePath: data['imagePath'] ?? '',
+                                tools: getStringList(data['tools']),
+                              );
+                            }).toList(),
 
-                          const SizedBox(height: 25),
-                        ],
+                            const SizedBox(height: 25),
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ],

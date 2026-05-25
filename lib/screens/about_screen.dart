@@ -21,7 +21,6 @@ class AboutScreen extends StatelessWidget {
         child: Column(
           children: [
             // Top bar
-            // Top bar
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: 22,
@@ -87,12 +86,6 @@ class AboutScreen extends StatelessWidget {
                   final goal = data['goal'] ?? '';
 
                   final focuses = getStringList(data['focuses']);
-                  final programmingSkills =
-                  getStringList(data['programmingskills']);
-                  final mobileWebSkills =
-                  getStringList(data['mobileWebSkills']);
-                  final databaseTools =
-                  getStringList(data['databaseTools']);
                   final languages = getStringList(data['languages']);
                   final interests = getStringList(data['interests']);
 
@@ -213,28 +206,41 @@ class AboutScreen extends StatelessWidget {
 
                               const SectionTitle(title: 'Skills'),
 
+                              const SizedBox(height: 20),
+
+                              const Text(
+                                'The skills, tools and technologies I am really good at:',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black54,
+                                ),
+                              ),
+
                               const SizedBox(height: 25),
 
-                              SkillGroup(
-                                title: 'Programming:',
-                                skills: programmingSkills,
-                                color: const Color(0xFFC76363),
-                              ),
+                              Container(
+                                width: double.infinity,
 
-                              const SizedBox(height: 28),
+                                padding: const EdgeInsets.all(16),
 
-                              SkillGroup(
-                                title: 'Mobile & Web:',
-                                skills: mobileWebSkills,
-                                color: const Color(0xFFC17A2A),
-                              ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(20),
 
-                              const SizedBox(height: 28),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 5,
+                                      offset: Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
 
-                              SkillGroup(
-                                title: 'Database & Tools:',
-                                skills: databaseTools,
-                                color: const Color(0xFFB15BA8),
+                                child: Image.asset(
+                                  'lib/images/skills.png',
+                                  fit: BoxFit.contain,
+                                ),
                               ),
 
                               const SizedBox(height: 45),
@@ -357,56 +363,6 @@ class EducationItem extends StatelessWidget {
               fontSize: 14,
               color: Colors.black45,
               fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class SkillGroup extends StatelessWidget {
-  final String title;
-  final List<String> skills;
-  final Color color;
-
-  const SkillGroup({
-    super.key,
-    required this.title,
-    required this.skills,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 30),
-
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-
-          const SizedBox(height: 18),
-
-          Padding(
-            padding: const EdgeInsets.only(left: 32),
-
-            child: Text(
-              skills.join('\n'),
-              style: TextStyle(
-                fontSize: 15,
-                height: 1.5,
-                color: color,
-                fontStyle: FontStyle.italic,
-              ),
             ),
           ),
         ],

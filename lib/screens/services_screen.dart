@@ -1,28 +1,59 @@
 import 'package:flutter/material.dart';
 
 class ServicesScreen extends StatelessWidget {
+
   const ServicesScreen({super.key});
+
+  static final List<ServiceItem> services = [
+    ServiceItem(
+      imagePath: 'lib/images/service_mobile.png',
+      title: 'Mobile App Development',
+      description:
+      'I build clean and simple mobile apps using Flutter with smooth navigation and modern layouts.',
+      tools: ['Flutter', 'Dart', 'Firebase'],
+    ),
+    ServiceItem(
+      imagePath: 'lib/images/service_web.png',
+      title: 'Website Development',
+      description:
+      'I create responsive websites and portfolio pages for small businesses, students, and personal brands.',
+      tools: ['HTML', 'CSS', 'JavaScript'],
+    ),
+    ServiceItem(
+      imagePath: 'lib/images/service_firebase.png',
+      title: 'Firebase Integration',
+      description:
+      'I connect apps to Firebase Firestore so data can be stored, updated, and displayed dynamically.',
+      tools: ['Firebase', 'Firestore', 'Database'],
+    ),
+    ServiceItem(
+      imagePath: 'lib/images/service_ui.png',
+      title: 'UI Design',
+      description:
+      'I design user-friendly app screens with clean layouts, simple colors, and easy navigation.',
+      tools: ['Figma', 'UI Design', 'Prototyping'],
+    ),
+    ServiceItem(
+      imagePath: 'lib/images/service_game.png',
+      title: 'Mini Game Prototypes',
+      description:
+      'I build small interactive apps and simple game prototypes for demos, learning, or class projects.',
+      tools: ['Flutter', 'Dart', 'Game UI'],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF2F2F2),
-
       body: SafeArea(
         child: Column(
           children: [
-            // Top bar
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 22,
-                vertical: 10,
-              ),
-
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
               color: Colors.white,
-
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
                 children: [
                   const Text(
                     'service',
@@ -32,12 +63,10 @@ class ServicesScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   GestureDetector(
                     onTap: () {
                       Navigator.pop(context);
                     },
-
                     child: Image.asset(
                       'lib/images/home.png',
                       width: 30,
@@ -47,16 +76,13 @@ class ServicesScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-
                   child: Column(
                     children: [
                       const SizedBox(height: 25),
-
                       const Text(
                         'What I can do for you',
                         textAlign: TextAlign.center,
@@ -67,9 +93,7 @@ class ServicesScreen extends StatelessWidget {
                           color: Colors.black,
                         ),
                       ),
-
                       const SizedBox(height: 12),
-
                       const Text(
                         'Here are the main services I provide for clients, small businesses, and personal projects.',
                         textAlign: TextAlign.center,
@@ -79,69 +103,15 @@ class ServicesScreen extends StatelessWidget {
                           color: Colors.black54,
                         ),
                       ),
-
                       const SizedBox(height: 35),
-
-                      ServiceCard(
-                        imagePath: 'lib/images/img.png',
-                        title: 'Mobile App Development',
-                        description:
-                        'I build clean and simple mobile apps using Flutter with smooth navigation and modern layouts.',
-                        tools: [
-                          'Flutter',
-                          'Dart',
-                          'Firebase',
-                        ],
-                      ),
-
-                      ServiceCard(
-                        imagePath: 'lib/images/img.png',
-                        title: 'Website Development',
-                        description:
-                        'I create responsive websites and portfolio pages for small businesses, students, and personal brands.',
-                        tools: [
-                          'HTML',
-                          'CSS',
-                          'JavaScript',
-                        ],
-                      ),
-
-                      ServiceCard(
-                        imagePath: 'lib/images/img.png',
-                        title: 'Firebase Integration',
-                        description:
-                        'I connect apps to Firebase Firestore so data can be stored, updated, and displayed dynamically.',
-                        tools: [
-                          'Firebase',
-                          'Firestore',
-                          'Database',
-                        ],
-                      ),
-
-                      ServiceCard(
-                        imagePath: 'lib/images/img.png',
-                        title: 'UI Design',
-                        description:
-                        'I design user-friendly app screens with clean layouts, simple colors, and easy navigation.',
-                        tools: [
-                          'Figma',
-                          'UI Design',
-                          'Prototyping',
-                        ],
-                      ),
-
-                      ServiceCard(
-                        imagePath: 'lib/images/img.png',
-                        title: 'Mini Game Prototypes',
-                        description:
-                        'I build small interactive apps and simple game prototypes for demos, learning, or class projects.',
-                        tools: [
-                          'Flutter',
-                          'Dart',
-                          'Game UI',
-                        ],
-                      ),
-
+                      ...services.map((service) {
+                        return ServiceCard(
+                          imagePath: service.imagePath,
+                          title: service.title,
+                          description: service.description,
+                          tools: service.tools,
+                        );
+                      }),
                       const SizedBox(height: 25),
                     ],
                   ),
@@ -153,6 +123,20 @@ class ServicesScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class ServiceItem {
+  final String imagePath;
+  final String title;
+  final String description;
+  final List<String> tools;
+
+  const ServiceItem({
+    required this.imagePath,
+    required this.title,
+    required this.description,
+    required this.tools,
+  });
 }
 
 class ServiceCard extends StatelessWidget {
@@ -173,12 +157,9 @@ class ServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 28),
-
       decoration: BoxDecoration(
         color: Colors.white,
-
         borderRadius: BorderRadius.circular(24),
-
         boxShadow: const [
           BoxShadow(
             color: Colors.black26,
@@ -187,31 +168,35 @@ class ServiceCard extends StatelessWidget {
           ),
         ],
       ),
-
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-
         children: [
-          // Top image
           ClipRRect(
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(24),
-            ),
-
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
             child: Image.asset(
               imagePath,
               height: 165,
               width: double.infinity,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  height: 165,
+                  width: double.infinity,
+                  color: const Color(0xFFE9EEF2),
+                  alignment: Alignment.center,
+                  child: const Icon(
+                    Icons.image_outlined,
+                    size: 48,
+                    color: Colors.black38,
+                  ),
+                );
+              },
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.all(20),
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-
               children: [
                 Text(
                   title,
@@ -221,9 +206,7 @@ class ServiceCard extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-
                 const SizedBox(height: 12),
-
                 Text(
                   description,
                   style: const TextStyle(
@@ -232,16 +215,11 @@ class ServiceCard extends StatelessWidget {
                     color: Colors.black54,
                   ),
                 ),
-
                 const SizedBox(height: 18),
-
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
-
-                  children: tools.map((tool) {
-                    return ToolChip(label: tool);
-                  }).toList(),
+                  children: tools.map((tool) => ToolChip(label: tool)).toList(),
                 ),
               ],
             ),
@@ -252,6 +230,7 @@ class ServiceCard extends StatelessWidget {
   }
 }
 
+// ToolChip will be used in ServiceCard
 class ToolChip extends StatelessWidget {
   final String label;
 
@@ -263,22 +242,15 @@ class ToolChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: 7,
-      ),
-
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
       decoration: BoxDecoration(
         color: Colors.white,
-
         borderRadius: BorderRadius.circular(20),
-
         border: Border.all(
           color: const Color(0xFFD7C7FF),
           width: 1,
         ),
       ),
-
       child: Text(
         label,
         style: const TextStyle(
